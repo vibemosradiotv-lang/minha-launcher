@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://android.com">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <queries>
         <package android:name="COLOCA_AQUI_O_PACOTE_DO_VELO" />
     </queries>
