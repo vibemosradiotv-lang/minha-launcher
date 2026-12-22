@@ -20,7 +20,9 @@ class MainActivity : Activity() {
     private val veloPackage = "com.global.veloplaytv"
     private val youtubePackage = "org.smarttube.stable"
     private val rpcUrl =
-        "https://supabase.co"
+                       "https://" + "deccsfhcefdsdcvvmaej" + ".supabase.co" + "/rest/v1/rpc/validar_acesso_launcher"
+
+
     private val apiKey = "sb_publishable_S-rPcaCmbayg_ZKtFT_QQw_K2kpn2Ze"
 
     private lateinit var txtStatus: TextView
