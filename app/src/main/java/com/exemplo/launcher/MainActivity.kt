@@ -18,14 +18,16 @@ import kotlin.concurrent.thread
 
 class MainActivity : Activity() {
     private val veloPackage = "com.global.veloplaytv"
+    private val youtubePackage = "org.smarttube.stable"
     private val rpcUrl =
-        "https://deccsfhcefdsdcvvmaej.supabase.co/rest/v1/rpc/validar_acesso_launcher"
+        "https://supabase.co"
     private val apiKey = "sb_publishable_S-rPcaCmbayg_ZKtFT_QQw_K2kpn2Ze"
 
     private lateinit var txtStatus: TextView
     private lateinit var inputSenha: EditText
     private lateinit var btnEntrar: Button
     private lateinit var btnVelo: Button
+    private lateinit var btnYoutube: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,26 +66,38 @@ class MainActivity : Activity() {
             }
         }
 
-        btnVelo = Button(this).apply {
-            text = "Abrir Velo"
-            textSize = 24f
-            visibility = View.GONE
-            setPadding(48, 28, 48, 28)
-            setOnClickListener {
-                val intent = packageManager.getLaunchIntentForPackage(veloPackage)
-                if (intent != null) {
-                    startActivity(intent)
-                } else {
-                    Toast.makeText(this@MainActivity, "Velo não instalado", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
+        btnVelo = criarBotaoApp("Abrir Velo", veloPackage, "Velo não instalado")
+        btnYoutube = criarBotaoApp("YouTube sem anúncios", youtubePackage, "SmartTube não instalado")
 
         layout.addView(txtStatus)
         layout.addView(inputSenha)
         layout.addView(btnEntrar)
         layout.addView(btnVelo)
+        layout.addView(btnYoutube)
         setContentView(layout)
+    }
+
+    private fun criarBotaoApp(titulo: String, pacote: String, erro: String): Button {
+        return Button(this).apply {
+            text = titulo
+            textSize = 24f
+            visibility = View.GONE
+            setPadding(48, 28, 48, 28)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = 20
+            }
+            setOnClickListener {
+                val intent = packageManager.getLaunchIntentForPackage(pacote)
+                if (intent != null) {
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(this@MainActivity, erro, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 
     override fun onResume() {
@@ -134,9 +148,11 @@ class MainActivity : Activity() {
                         inputSenha.visibility = View.GONE
                         btnEntrar.visibility = View.GONE
                         btnVelo.visibility = View.VISIBLE
+                        btnYoutube.visibility = View.VISIBLE
                         btnVelo.requestFocus()
                     } else {
                         btnVelo.visibility = View.GONE
+                        btnYoutube.visibility = View.GONE
                         txtStatus.visibility = View.VISIBLE
                         inputSenha.visibility = View.VISIBLE
                         btnEntrar.visibility = View.VISIBLE
@@ -146,6 +162,7 @@ class MainActivity : Activity() {
             } catch (_: Exception) {
                 runOnUiThread {
                     btnVelo.visibility = View.GONE
+                    btnYoutube.visibility = View.GONE
                     txtStatus.visibility = View.VISIBLE
                     inputSenha.visibility = View.VISIBLE
                     btnEntrar.visibility = View.VISIBLE
