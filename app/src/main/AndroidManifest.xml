@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <queries>
-        <package android:name="        <package android:name="com.global.veloplaytv" />
-" />
+        <package android:name="com.global.veloplaytv" />
+
     </queries>
 
     <application
