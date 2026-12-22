@@ -9,7 +9,8 @@ import android.widget.LinearLayout
 import android.widget.Toast
 
 class MainActivity : Activity() {
-    private val veloPackage = "COLOCA_AQUI_O_PACOTE_DO_VELO"
+       private val veloPackage = "com.global.veloplaytv"
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
